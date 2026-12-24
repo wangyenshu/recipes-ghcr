@@ -1,5 +1,5 @@
 context:
-  version: 0.11.2
+  version: 1.0.0
   name: xeus-r
   build_variant_prefix: ${{ "static_libpython_r" if r_main_module_static_libpython == "1" else "r" }}
   r_build_string: ${{ r_base | version_to_buildstring }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://github.com/jupyter-xeus/xeus-r/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 48ac9c46800f46b8263e3f27c53eb1568a35297fb61a8abbb359ce548493025a
+  sha256: dd5a578f4e5fa4f4974e966f9614a0690483b9921b3258a8f6605f041ad37c90
 
 build:
-  number: 2
+  number: 0
   # Dependencies not yet available for R 4.6.0 on conda-forge
   skip: ${{ r_base >= '4.6.0' }}
   # Explicit build strings so downstream recipes can require the static-libpython version
